@@ -3,7 +3,7 @@ body {
 }
 
 .container-fluid#home {
-    background-image: url(mainbg.webp);
+    background-image: url(main_bg.jpg);
     background-size: cover;
     background-position: center;
     min-height: 100vh;
@@ -16,10 +16,77 @@ body {
     background-color: rgba(255, 255, 255, 0.447);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    animation: navbarSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .navbar-brand {
     font-weight: 600;
+    display: inline-block;
+    position: relative;
+    transition: transform 0.25s ease, letter-spacing 0.25s ease;
+}
+
+.navbar-brand:hover {
+    transform: translateY(-1px);
+    letter-spacing: 0.4px;
+}
+
+.navbar-nav .nav-item {
+    opacity: 0;
+    animation: navbarItemIn 0.45s ease-out forwards;
+}
+
+.navbar-nav .nav-item:nth-child(1) { animation-delay: 0.25s; }
+.navbar-nav .nav-item:nth-child(2) { animation-delay: 0.34s; }
+.navbar-nav .nav-item:nth-child(3) { animation-delay: 0.43s; }
+.navbar-nav .nav-item:nth-child(4) { animation-delay: 0.52s; }
+
+.navbar .nav-link {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: calc(100% - 20px);
+    height: 2px;
+    border-radius: 999px;
+    background: #0d6efd;
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar .nav-link:hover {
+    transform: translateY(-2px);
+    background: rgba(13, 110, 253, 0.06);
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.navbar-toggler {
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar-toggler:hover {
+    transform: rotate(4deg) scale(1.05);
+}
+
+.navbar-toggler:not(.collapsed) {
+    animation: navbarTogglerPulse 0.35s ease-out;
+}
+
+.navbar-collapse.collapsing,
+.navbar-collapse.show {
+    animation: navbarMenuIn 0.28s ease-out;
 }
 
 .transparent-home {
@@ -31,6 +98,7 @@ body {
     padding: 20px;
     margin-top: 80px;
     width: min(90%, 700px);
+    animation: portfolioFadeUp 0.8s ease-out both;
 }
 
 .about-con {
@@ -42,6 +110,7 @@ body {
     padding: 20px;
     margin-top: 20px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: portfolioFadeUp 0.7s ease-out both;
 }
 
 .about-con p {
@@ -62,6 +131,25 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: portfolioFadeUp 0.7s ease-out both;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card .project-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card h3 {
+    min-height: 58px;
+}
+
+.project-card .btn {
+    width: fit-content;
+    margin-top: auto;
 }
 
 .project-card:hover {
@@ -73,6 +161,34 @@ body {
     width: 100%;
     height: 180px;
     object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.project-card:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+.project-card .btn {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateX(-120%) skewX(-20deg);
+    transition: transform 0.45s ease;
+}
+
+.project-card .btn:hover {
+    transform: translateY(-2px);
+}
+
+.project-card .btn:hover::after {
+    transform: translateX(120%) skewX(-20deg);
 }
 
 .project-content {
@@ -86,6 +202,7 @@ body {
     border-radius: 50%;
     border: 5px solid #fff;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: portfolioFloat 3.5s ease-in-out infinite;
 }
 
 .transparentF {
@@ -101,15 +218,22 @@ body {
     border-radius: 10px;
     box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);
     padding: 24px;
+    animation: portfolioFadeUp 0.7s ease-out both;
 }
 
 .contact-card a {
     color: #0d6efd;
     text-decoration: none;
+    transition: opacity 0.25s ease;
 }
 
 .contact-card a:hover {
     text-decoration: underline;
+    opacity: 0.75;
+}
+
+.contact-card p {
+    overflow-wrap: anywhere;
 }
 
 .full-height-row {
@@ -120,6 +244,60 @@ section {
     padding: 40px 0;
 }
 
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.navbar-collapse {
+    border-radius: 8px;
+}
+
+.transparent-home h1 {
+    font-size: clamp(1.6rem, 8vw, 2.5rem);
+}
+
+.hero-role {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 14px;
+}
+
+.project-tags span {
+    padding: 4px 8px;
+    border: 1px solid rgba(13, 110, 253, 0.18);
+    border-radius: 999px;
+    background: rgba(13, 110, 253, 0.08);
+    color: #4d6480;
+    font-size: 0.78rem;
+}
+
+:where(a, button, [tabindex="0"]):focus-visible {
+    outline: 3px solid rgba(13, 110, 253, 0.55);
+    outline-offset: 3px;
+}
+
 @media (max-width: 576px) {
     .transparent-home {
         margin-top: 60px;
@@ -128,4 +306,157 @@ section {
     .project-card .card-img-top {
         height: 220px;
     }
+
+    .container,
+    .container-fluid {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .navbar .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .navbar-collapse {
+        background: rgba(255, 255, 255, 0.92);
+        margin-top: 8px;
+        padding: 8px 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .container-fluid#home {
+        min-height: 100svh;
+        display: flex;
+    }
+
+    .full-height-row {
+        width: 100%;
+        min-height: 100svh;
+        margin: 0;
+    }
+
+    .transparent-home {
+        width: calc(100% - 24px);
+        margin: 72px auto 24px;
+        padding: 20px 12px;
+    }
+
+    .about-con,
+    .contact-card {
+        padding: 16px;
+    }
+
+    .about-con p {
+        font-size: 1rem;
+    }
+
+    .project-card {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .project-card .card-img-top {
+        height: 200px;
+    }
+
+    .project-content {
+        padding: 16px;
+    }
+
+    .contact-card p {
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .project-card h3 {
+        min-height: 0;
+    }
+}
+
+@keyframes portfolioFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes portfolioFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes navbarSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes navbarItemIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes navbarMenuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes navbarTogglerPulse {
+    50% {
+        transform: scale(0.88);
+    }
+}
+
+@keyframes portfolioGentleLift {
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+#activity .row > [class*="col-"] {
+    display: flex;
 }
